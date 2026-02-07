@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- Meta Tags -->
+    <title>For My Flower 🌹</title>
+    <meta property="og:title" content="For My Flower 🌹">
+    <meta property="og:description" content="Tap to accept my Rose! ❤️">
+    <meta property="og:image" content="https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUyMWRlN3BrdDdua2d4dGl0OHB6eng0aTZ1Y2w5ZXA4MGtsZzYzdXRkciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/54ICasBMt4349AzzNt/giphy.gif">
+    
+    <meta name="referrer" content="no-referrer">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Quicksand', sans-serif; background-color: #fff0f5; overflow: hidden; touch-action: manipulation; }
+        .handwriting { font-family: 'Gaegu', cursive; }
+        .float-card { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-8px); } 100% { transform: translateY(0px); } }
+        
+        .meter-container { width: 100%; height: 14px; background-color: #ffe4e6; border-radius: 10px; overflow: hidden; margin-top: 10px; border: 1px solid #fda4af; }
+        .meter-fill { height: 100%; background: linear-gradient(90deg, #fb7185, #e11d48); width: 0%; transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 10px; }
+        .btn-press:active { transform: scale(0.95); }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center bg-gradient-to-t from-rose-100 via-pink-50 to-white relative">
+
+    <!-- AUDIO PLAYER -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+        <source src="song.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="absolute inset-0 pointer-events-none opacity-40 bg-[url('https://www.transparenttextures.com/patterns/hearts.png')]"></div>
+
+    <!-- MAIN CARD -->
+    <div id="main-card" class="z-20 bg-white/90 backdrop-blur-xl p-6 rounded-[2rem] shadow-2xl border-2 border-pink-100 max-w-sm w-[90%] text-center flex flex-col items-center gap-5 float-card">
+        
+        <!-- GIF Container -->
+        <div class="w-full h-56 flex items-center justify-center relative bg-white rounded-2xl overflow-hidden border border-pink-100 p-2">
+            
+            <!-- GIPHY GIF (User Selected) -->
+            <img id="main-gif" 
+                 src="https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUyMWRlN3BrdDdua2d4dGl0OHB6eng0aTZ1Y2w5ZXA4MGtsZzYzdXRkciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/54ICasBMt4349AzzNt/giphy.gif" 
+                 class="h-full object-contain drop-shadow-sm w-full"
+                 alt="Cute Flower Gift"
+                 referrerpolicy="no-referrer">
+                 
+        </div>
+
+        <div>
+            <h1 class="handwriting text-4xl text-rose-600 font-bold leading-tight drop-shadow-sm">
+                Meri phool ke liye phool 💖🌸
+            </h1>
+            <p class="text-gray-500 text-sm mt-2 font-bold animate-pulse">
+                Tap button repeatedly to accept Rose! 👇
+            </p>
+        </div>
+
+        <!-- LOVE METER -->
+        <div class="w-full px-2">
+            <div class="flex justify-between text-xs font-bold text-rose-400 mb-1">
+                <span>Love Meter</span>
+                <span id="percentage">0%</span>
+            </div>
+            <div class="meter-container">
+                <div id="meter-bar" class="meter-fill"></div>
+            </div>
+        </div>
+
+        <!-- TAP BUTTON -->
+        <button id="tap-btn" onclick="fillLove()" 
+            class="btn-press w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold py-4 px-8 rounded-2xl shadow-xl text-xl tracking-wide hover:shadow-2xl transition-all select-none cursor-pointer">
+            Tap to Accept 🌹
+        </button>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div id="success-screen" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center bg-pink-50/95 backdrop-blur-md p-6 text-center animate-fade-in">
+        
+        <!-- SUCCESS GIF -->
+        <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" 
+             class="w-64 rounded-3xl shadow-2xl mb-6 border-4 border-white object-cover" 
+             alt="Happy Love GIF"
+             referrerpolicy="no-referrer">
+             
+        <h1 class="handwriting text-5xl text-rose-600 font-bold mb-4 animate-bounce">Woohoo! 🎉</h1>
+        
+        <div class="bg-white/80 p-6 rounded-2xl border-2 border-pink-200 shadow-sm max-w-xs">
+            <p class="text-xl text-gray-800 font-bold handwriting leading-relaxed">
+                Happy Rose Day Baby! 🌹<br><br>
+                <span class="text-rose-600 text-2xl">I love you meri <br>kuchipuchi baby 🤭❤️</span>
+            </p>
+        </div>
+        
+        <button onclick="sendWhatsapp()" class="mt-8 bg-[#25D366] text-white font-bold py-3 px-8 rounded-full shadow-xl text-lg flex items-center gap-2 hover:scale-105 transition-transform animate-pulse">
+            <span>Reply on WhatsApp 💬</span>
+        </button>
+    </div>
+
+    <script>
+        const meterBar = document.getElementById('meter-bar');
+        const percentageText = document.getElementById('percentage');
+        const tapBtn = document.getElementById('tap-btn');
+        const audio = document.getElementById('bg-music');
+        
+        let loveLevel = 0;
+        let isMusicStarted = false;
+
+        const messages = [
+            "Thoda aur pyaar se! 😉",
+            "Zor laga ke! 💪",
+            "Bas hone wala hai... 🥺",
+            "Almost there! ❤️",
+            "Ek baar aur baby! 🌹"
+        ];
+
+        function fillLove() {
+            // --- AUDIO PLAY LOGIC (Starts at 00:26) ---
+            if (!isMusicStarted) {
+                // Set start time to 26 seconds
+                audio.currentTime = 26; 
+                audio.play().then(() => {
+                    isMusicStarted = true;
+                }).catch(e => console.log("Audio waiting for interaction"));
+            }
+
+            if (loveLevel >= 100) return;
+            loveLevel += 20;
+            meterBar.style.width = `${loveLevel}%`;
+            percentageText.innerText = `${loveLevel}%`;
+
+            tapBtn.classList.add('translate-x-1');
+            setTimeout(() => tapBtn.classList.remove('translate-x-1'), 100);
+
+            const index = (loveLevel / 20) - 1;
+            if (index < messages.length) {
+                tapBtn.innerText = messages[index];
+            }
+            
+            confetti({ particleCount: 15, spread: 40, origin: { y: 0.8 }, colors: ['#ff0000', '#ffccd5'] });
+
+            if (loveLevel >= 100) {
+                setTimeout(celebrate, 400);
+            }
+        }
+
+        function celebrate() {
+            confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 }, colors: ['#ff0000', '#ffccd5', '#ff69b4'] });
+            document.getElementById('main-card').style.transition = "all 0.5s ease";
+            document.getElementById('main-card').style.transform = "scale(0.8) translateY(-500px)";
+            document.getElementById('main-card').style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById('main-card').style.display = 'none';
+                document.getElementById('success-screen').style.display = 'flex';
+            }, 500);
+        }
+
+        function sendWhatsapp() {
+            const text = "Aww! I love you too meri kuchipuchi baby! 🤭❤️ Happy Rose Day! 🌹";
+            window.location.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+        }
+    </script>
+</body>
+</html>
+
+
